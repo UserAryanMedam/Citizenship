@@ -47,7 +47,7 @@ function render() {
   progressBar.style.width = `${percent}%`;
   document.getElementById("gotItBtn").textContent = known.has(card.index) ? "Got it ✓" : "I got it";
   updateAutoSpeakButton();
-  if (autoSpeak) speak(`Question ${card.index + 1}. ${card.question}`);
+  if (autoSpeak) speak(card.question);
 }
 
 function reveal() {
@@ -57,7 +57,7 @@ function reveal() {
   cardText.textContent = showingAnswer ? card.answer : card.question;
   hint.textContent = showingAnswer ? "Tap to see question" : "Tap to reveal answer";
   if (autoSpeak || showingAnswer) {
-    speak(showingAnswer ? `Answer. ${card.answer}` : `Question. ${card.question}`);
+    speak(showingAnswer ? card.answer : card.question);
   }
 }
 
@@ -69,25 +69,56 @@ function stopSpeaking() {
   document.getElementById("speakBtn")?.classList.remove("speaking");
 }
 
+function naturalText(text) {
+  return text
+    .replace(/\bU\.S\.\b/g, "United States")
+    .replace(/\bD\.C\.\b/g, "District of Columbia")
+    .replace(/\bJ\.R\.\b/g, "junior")
+    .replace(/\bSr\.\b/g, "senior")
+    .replace(/\bSt\./g, "Saint")
+    .replace(/;/g, ",")
+    .replace(/—/g, ",")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function chooseNaturalVoice() {
+  const voices = window.speechSynthesis?.getVoices() || [];
+  const englishVoices = voices.filter(voice =>
+    voice.lang.toLowerCase().startsWith("en-us") ||
+    voice.lang.toLowerCase().startsWith("en-gb") ||
+    voice.lang.toLowerCase().startsWith("en")
+  );
+
+  const qualityNames = ["Siri", "Enhanced", "Premium", "Natural", "Ava", "Samantha", "Serena", "Karen", "Moira", "Nicky", "Zira", "Aria", "Jenny", "Daniel", "Google US English"];
+
+  return englishVoices.sort((a, b) => {
+    const aName = a.name.toLowerCase();
+    const bName = b.name.toLowerCase();
+    const aScore = qualityNames.findIndex(name => aName.includes(name.toLowerCase()));
+    const bScore = qualityNames.findIndex(name => bName.includes(name.toLowerCase()));
+    const aRank = aScore === -1 ? qualityNames.length : aScore;
+    const bRank = bScore === -1 ? qualityNames.length : bScore;
+
+    if (aRank !== bRank) return aRank - bRank;
+    if (a.localService !== b.localService) return a.localService ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  })[0] || null;
+}
+
 function speak(text) {
   if (!("speechSynthesis" in window) || !text) return;
   stopSpeaking();
-  const utterance = new SpeechSynthesisUtterance(text);
+
+  const utterance = new SpeechSynthesisUtterance(naturalText(text));
   utterance.lang = "en-US";
-  utterance.rate = 0.88;
-  utterance.pitch = 1;
+  utterance.rate = 0.78;
+  utterance.pitch = 1.02;
+  utterance.volume = 1;
 
-  const voices = window.speechSynthesis.getVoices();
-  const naturalNames = ["Samantha", "Ava", "Serena", "Karen", "Moira", "Zira", "Aria", "Jenny", "Google US English", "Daniel"];
-  const rankedVoices = voices
-    .filter(voice => voice.lang.toLowerCase().startsWith("en"))
-    .sort((a, b) => {
-      const aName = naturalNames.findIndex(name => a.name.includes(name));
-      const bName = naturalNames.findIndex(name => b.name.includes(name));
-      return (aName === -1 ? 99 : aName) - (bName === -1 ? 99 : bName);
-    });
+  const voice = chooseNaturalVoice();
+  if (voice) utterance.voice = voice;
 
-  if (rankedVoices[0]) utterance.voice = rankedVoices[0];
   const speakButton = document.getElementById("speakBtn");
   utterance.onstart = () => speakButton?.classList.add("speaking");
   utterance.onend = () => speakButton?.classList.remove("speaking");
@@ -131,7 +162,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") prev();
   if (event.key === "v" || event.key === "V") {
     const card = deck[current];
-    if (card) speak(showingAnswer ? `Answer. ${card.answer}` : `Question ${card.index + 1}. ${card.question}`);
+    if (card) speak(showingAnswer ? card.answer : card.question);
   }
   if (event.target === document.body && (event.key === " " || event.key === "Enter")) {
     event.preventDefault();
@@ -142,7 +173,7 @@ document.getElementById("speakBtn").addEventListener("click", (event) => {
   event.stopPropagation();
   if (!deck.length) return;
   const card = deck[current];
-  speak(showingAnswer ? `Answer. ${card.answer}` : `Question ${card.index + 1}. ${card.question}`);
+  speak(showingAnswer ? card.answer : card.question);
 });
 
 flashcard.addEventListener("keydown", (event) => {
@@ -158,7 +189,7 @@ document.getElementById("autoSpeakBtn").addEventListener("click", () => {
   updateAutoSpeakButton();
   if (autoSpeak && deck.length) {
     const card = deck[current];
-    speak(showingAnswer ? `Answer. ${card.answer}` : `Question ${card.index + 1}. ${card.question}`);
+    speak(showingAnswer ? card.answer : card.question);
   } else {
     stopSpeaking();
   }
