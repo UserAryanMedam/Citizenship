@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Citizenship Flashcards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">Civics Study</p>
+        <h1>US Citizenship Flashcards</h1>
+      </div>
+      <div class="header-actions">
+        <button id="autoSpeakBtn" class="text-button" type="button" title="Toggle automatic reading" aria-pressed="false">Auto: Off</button>
+        <button id="shuffleBtn" class="text-button" type="button" title="Shuffle cards">Shuffle</button>
+      </div>
+    </header>
+
+    <section class="progress-wrap" aria-label="Study progress">
+      <div class="progress-label">
+        <span id="positionLabel">Card 1 of 100</span>
+        <span id="percentLabel">0%</span>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    </section>
+
+    <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flashcard. Click to reveal answer">
+      <span id="category" class="category"></span>
+      <span id="questionNumber" class="number"></span>
+      <button id="speakBtn" class="speak-button" type="button" title="Listen to this card" aria-label="Listen to this card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6.4 9H3v6h3.4l4.6 4V5Zm4.5 1.5a1 1 0 0 1 1.7 1c1.2 1.2 1.8 2.7 1.8 4.5s-.6 3.3-1.8 4.5a1 1 0 1 1-1.7-1 5.9 5.9 0 0 0 0-7Zm2.8-2.8a1 1 0 0 1 1.4 0A10.1 10.1 0 0 1 22 12a10.1 10.1 0 0 1-2.3 8.3 1 1 0 1 1-1.4-1.4A8.1 8.1 0 0 0 20 12a8.1 8.1 0 0 0-1.7-6.9 1 1 0 0 1 0-1.4Z"/>
+        </svg>
+      </button>
+      <span id="cardText" class="card-text"></span>
+      <span id="hint" class="hint">Tap to reveal answer</span>
+    </div>
+
+    <nav class="controls" aria-label="Flashcard controls">
+      <button id="prevBtn" class="nav-button" type="button" aria-label="Previous card">←</button>
+      <button id="gotItBtn" class="got-it-button" type="button">I got it</button>
+      <button id="nextBtn" class="nav-button" type="button" aria-label="Next card">→</button>
+    </nav>
+
+    <footer>
+      <button id="resetBtn" class="text-button" type="button">Reset progress</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

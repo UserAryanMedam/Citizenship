@@ -1,0 +1,160 @@
+:root {
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #eef2f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(196, 211, 235, .55), transparent 28rem),
+    #eef2f7;
+}
+
+.app {
+  width: min(680px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 38px 0 24px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 20px;
+}
+
+header, .progress-label, .controls, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(24px, 5vw, 34px); }
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #45576f;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.text-button[aria-pressed="true"] {
+  color: #315b93;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.progress-wrap { margin-top: 2px; }
+.progress-label { color: #667085; font-size: 13px; margin-bottom: 8px; }
+.progress-track { height: 6px; overflow: hidden; border-radius: 99px; background: #dce3ed; }
+.progress-bar { width: 0; height: 100%; border-radius: 99px; background: #315b93; transition: width .25s ease; }
+
+.flashcard {
+  width: 100%;
+  min-height: 390px;
+  position: relative;
+  border: 1px solid rgba(44, 62, 93, .10);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 45px rgba(44, 62, 93, .12);
+  color: #172033;
+  padding: 64px 52px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.flashcard:hover { transform: translateY(-2px); box-shadow: 0 22px 50px rgba(44, 62, 93, .16); }
+.category { position: absolute; top: 24px; left: 28px; color: #315b93; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.number { position: absolute; top: 24px; right: 28px; color: #98a2b3; font-size: 13px; font-weight: 700; }
+.card-text { max-width: 560px; font-family: Georgia, serif; font-size: clamp(25px, 5vw, 38px); line-height: 1.25; }
+.hint { position: absolute; bottom: 24px; color: #98a2b3; font-size: 13px; }
+.flashcard.answer .card-text { font-family: Inter, ui-sans-serif, sans-serif; font-size: clamp(20px, 4vw, 28px); line-height: 1.45; }
+.flashcard.answer { background: #f8fbff; border-color: #cbd8ea; }
+
+.controls { justify-content: center; gap: 12px; }
+.nav-button, .got-it-button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.nav-button { width: 54px; background: #fff; color: #315b93; border: 1px solid #dbe3ee; font-size: 20px; }
+.got-it-button { flex: 1; max-width: 240px; background: #315b93; color: #fff; }
+.nav-button:hover, .got-it-button:hover { filter: brightness(.96); }
+
+footer { justify-content: center; }
+
+.speak-button {
+  position: absolute;
+  right: 28px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dbe3ee;
+  border-radius: 50%;
+  background: #fff;
+  color: #315b93;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(44, 62, 93, .10);
+}
+
+.speak-button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.speak-button:hover,
+.speak-button:focus-visible,
+.speak-button.speaking {
+  background: #315b93;
+  color: #fff;
+  border-color: #315b93;
+  outline: none;
+}
+
+.flashcard:focus-visible {
+  outline: 3px solid rgba(49, 91, 147, .28);
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .app { width: min(100% - 24px, 680px); padding-top: 22px; gap: 14px; }
+  .flashcard { min-height: 420px; padding: 58px 22px 66px; }
+  .category { left: 20px; }
+  .number { right: 20px; }
+
+  header {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

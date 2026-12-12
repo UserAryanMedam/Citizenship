@@ -1,0 +1,4 @@
+- Keep the app as a barebones static HTML, CSS, and JavaScript project.
+- Do not add frameworks, databases, authentication, or external dependencies.
+- Preserve the 100-card older-version study deck behavior.
+- Use localStorage only for saved study progress.
